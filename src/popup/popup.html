@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tooner</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="p-shell">
+    <header class="p-header">
+      <div class="p-brand">
+        <svg class="p-logo" viewBox="0 0 128 128" fill="none" aria-hidden="true">
+          <rect width="128" height="128" rx="28" fill="#13131A" stroke="rgba(255,255,255,0.14)" stroke-width="4"/>
+          <path d="M36 34H92V48H71V94H57V48H36V34Z" fill="#F4F4F6"/>
+          <rect x="78" y="74" width="18" height="20" rx="4" fill="#FF5C35"/>
+        </svg>
+        <div class="p-brand-text">
+          <span class="p-name">Tooner</span>
+          <span class="p-sub">Reader &amp; Tracker</span>
+        </div>
+      </div>
+      <button class="p-btn p-btn-ghost" id="open-library-btn" title="Open Full Library">
+        <span>Library</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
+        </svg>
+      </button>
+    </header>
+
+    <section class="p-card p-current" id="current-tab-card">
+      <div class="p-current-meta">
+        <span class="p-host" id="tab-host">Detecting page…</span>
+        <span class="p-series" id="tab-series">Open any webtoon to start reading</span>
+      </div>
+      <button class="p-btn p-btn-primary p-btn-full" id="toggle-reader-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+        </svg>
+        <span id="toggle-reader-label">Launch Reader</span>
+      </button>
+    </section>
+
+    <section class="p-toggles">
+      <label class="p-toggle-row">
+        <span>Auto-open reader on chapters</span>
+        <input type="checkbox" id="opt-auto-reader" />
+        <span class="p-switch"></span>
+      </label>
+      <label class="p-toggle-row">
+        <span>Auto-track reading history</span>
+        <input type="checkbox" id="opt-auto-track" />
+        <span class="p-switch"></span>
+      </label>
+    </section>
+
+    <section class="p-section">
+      <div class="p-section-head">
+        <span class="p-section-title">Continue Reading</span>
+        <span class="p-count" id="lib-count">0</span>
+      </div>
+      <div class="p-recent-list" id="recent-list">
+        <div class="p-empty">No webtoons tracked yet. Visit mangafire.to, atsu.moe, kagane.moe, or any reader page.</div>
+      </div>
+    </section>
+
+    <footer class="p-footer">
+      <span>mangafire.to · atsu.moe · kagane.moe · + Universal</span>
+    </footer>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

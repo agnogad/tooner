@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tooner — Library</title>
+  <link rel="stylesheet" href="library.css" />
+</head>
+<body>
+  <div class="l-app">
+    <!-- Left Sidebar -->
+    <aside class="l-sidebar">
+      <div class="l-brand">
+        <svg class="l-logo" viewBox="0 0 128 128" fill="none" aria-hidden="true">
+          <rect width="128" height="128" rx="28" fill="#13131A" stroke="rgba(255,255,255,0.16)" stroke-width="4"/>
+          <path d="M36 34H92V48H71V94H57V48H36V34Z" fill="#F4F4F6"/>
+          <rect x="78" y="74" width="18" height="20" rx="4" fill="#FF5C35"/>
+        </svg>
+        <div>
+          <div class="l-brand-name">Tooner</div>
+          <div class="l-brand-sub">Reader &amp; Library</div>
+        </div>
+      </div>
+
+      <nav class="l-nav-group">
+        <div class="l-nav-label">Collection</div>
+        <button class="l-nav-item is-active" data-status="all">
+          <span class="l-nav-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span>All Series</span>
+          </span>
+          <span class="l-badge" id="count-all">0</span>
+        </button>
+        <button class="l-nav-item" data-status="updates">
+          <span class="l-nav-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/></svg>
+            <span>Unread Updates</span>
+          </span>
+          <span class="l-badge" id="count-updates">0</span>
+        </button>
+        <button class="l-nav-item" data-status="reading">
+          <span class="l-nav-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <span>Reading</span>
+          </span>
+          <span class="l-badge" id="count-reading">0</span>
+        </button>
+        <button class="l-nav-item" data-status="completed">
+          <span class="l-nav-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            <span>Completed</span>
+          </span>
+          <span class="l-badge" id="count-completed">0</span>
+        </button>
+        <button class="l-nav-item" data-status="plan_to_read">
+          <span class="l-nav-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+            <span>Plan to Read</span>
+          </span>
+          <span class="l-badge" id="count-plan_to_read">0</span>
+        </button>
+        <button class="l-nav-item" data-status="paused">
+          <span class="l-nav-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+            <span>Paused</span>
+          </span>
+          <span class="l-badge" id="count-paused">0</span>
+        </button>
+      </nav>
+
+      <div class="l-nav-group">
+        <div class="l-nav-label">Supported Hubs</div>
+        <div class="l-source-grid">
+          <a class="l-source-chip" href="https://mangafire.to/" target="_blank" rel="noopener">
+            <span class="l-source-dot" style="background:#ff5c35"></span>
+            <span>mangafire</span>
+          </a>
+          <a class="l-source-chip" href="https://atsu.moe/" target="_blank" rel="noopener">
+            <span class="l-source-dot" style="background:#6366f1"></span>
+            <span>atsu.moe</span>
+          </a>
+          <a class="l-source-chip" href="https://kagane.moe/" target="_blank" rel="noopener">
+            <span class="l-source-dot" style="background:#10b981"></span>
+            <span>kagane</span>
+          </a>
+          <a class="l-source-chip" href="https://webtoonclub.com/" target="_blank" rel="noopener">
+            <span class="l-source-dot" style="background:#f59e0b"></span>
+            <span>webtoonclub</span>
+          </a>
+          <a class="l-source-chip" href="https://manhwatop.com/" target="_blank" rel="noopener">
+            <span class="l-source-dot" style="background:#ec4899"></span>
+            <span>manhwatop</span>
+          </a>
+          <a class="l-source-chip" href="https://baetoon.com/" target="_blank" rel="noopener">
+            <span class="l-source-dot" style="background:#38bdf8"></span>
+            <span>baetoon</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="l-sidebar-footer">
+        <button class="l-btn l-btn-full" id="open-settings-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Reader Settings</span>
+        </button>
+        <div class="l-backup-row">
+          <button class="l-btn" id="export-btn">Export</button>
+          <button class="l-btn" id="import-btn">Import</button>
+          <input type="file" id="import-file" accept="application/json" hidden />
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="l-main">
+      <header class="l-topbar">
+        <div class="l-search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="search-input" placeholder="Search series or source…" autocomplete="off" />
+          <kbd class="l-search-kbd">/</kbd>
+        </div>
+
+        <div class="l-controls">
+          <select class="l-select" id="source-filter" aria-label="Filter by source">
+            <option value="all">All Sources</option>
+            <option value="MangaFire">MangaFire</option>
+            <option value="Atsumaru">Atsumaru</option>
+            <option value="Kagane">Kagane</option>
+            <option value="WebtoonClub">WebtoonClub</option>
+            <option value="ManhwaTop">ManhwaTop</option>
+            <option value="BaeToon">BaeToon</option>
+            <option value="other">Other Sites</option>
+          </select>
+
+          <select class="l-select" id="sort-select" aria-label="Sort library">
+            <option value="recent">Recently Read</option>
+            <option value="title">Title (A–Z)</option>
+            <option value="chapters">Most Chapters</option>
+          </select>
+        </div>
+      </header>
+
+      <!-- Stats Strip -->
+      <section class="l-stats" id="stats-strip">
+        <div class="l-stat">
+          <div class="l-stat-meta">
+            <span class="l-stat-lbl">Tracked Series</span>
+            <span class="l-stat-val" id="stat-series">0</span>
+          </div>
+          <span class="l-stat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          </span>
+        </div>
+        <div class="l-stat">
+          <div class="l-stat-meta">
+            <span class="l-stat-lbl">Chapters Read</span>
+            <span class="l-stat-val" id="stat-chapters">0</span>
+          </div>
+          <span class="l-stat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </span>
+        </div>
+        <div class="l-stat l-stat-accent">
+          <div class="l-stat-meta">
+            <span class="l-stat-lbl">Behind Latest</span>
+            <span class="l-stat-val" id="stat-updates">0</span>
+          </div>
+          <span class="l-stat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="M12 18v4"/><path d="M2 12h4"/></svg>
+          </span>
+        </div>
+      </section>
+
+      <!-- Continue Reading Hero -->
+      <section class="l-hero" id="hero-section" hidden></section>
+
+      <!-- Library Grid -->
+      <section class="l-grid-section">
+        <div class="l-section-header">
+          <h1 class="l-section-title" id="view-title">All Series</h1>
+          <span class="l-section-count" id="view-count">0 titles</span>
+        </div>
+
+        <div class="l-grid" id="library-grid"></div>
+
+        <div class="l-empty" id="empty-state" hidden>
+          <div class="l-empty-title">Your library is ready</div>
+          <p class="l-empty-desc">
+            Open any webtoon chapter on <strong>mangafire.to</strong>, <strong>atsu.moe</strong>, <strong>kagane.moe</strong>, <strong>webtoonclub.com</strong>, <strong>manhwatop.com</strong>, or <strong>baetoon.com</strong>. Tooner launches the modern reader and tracks every series here.
+          </p>
+          <div class="l-empty-actions">
+            <a class="l-btn l-btn-primary" href="https://mangafire.to/" target="_blank" rel="noopener">Open MangaFire</a>
+            <a class="l-btn" href="https://atsu.moe/" target="_blank" rel="noopener">Open Atsumaru</a>
+            <a class="l-btn" href="https://kagane.moe/" target="_blank" rel="noopener">Open Kagane</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Series Detail Modal -->
+  <div class="l-modal-backdrop" id="detail-modal" hidden>
+    <div class="l-modal" role="dialog" aria-modal="true">
+      <button class="l-modal-close" id="detail-close" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <div class="l-detail-body" id="detail-body"></div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="l-modal-backdrop" id="settings-modal" hidden>
+    <div class="l-modal l-modal-sm" role="dialog" aria-modal="true">
+      <div class="l-modal-head">
+        <h2>Reader &amp; Tracker Settings</h2>
+        <button class="l-modal-close" id="settings-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="l-settings-body" id="settings-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="library.js"></script>
+</body>
+</html>

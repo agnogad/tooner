@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "Tooner — Webtoon Reader & Tracker",
+  "version": "1.0.0",
+  "description": "Modern webtoon & manga reader interface with auto-scroll, size controls, and automatic library tracking across mangafire.to, atsu.moe, kagane.moe, and any webtoon site.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "tooner@tooner.ext",
+      "strict_min_version": "109.0"
+    }
+  },
+  "icons": {
+    "48": "assets/icons/icon.svg",
+    "96": "assets/icons/icon.svg"
+  },
+  "action": {
+    "default_title": "Tooner — Webtoon Reader & Library",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "32": "assets/icons/icon.svg"
+    }
+  },
+  "background": {
+    "scripts": ["src/background/service-worker.js"],
+    "type": "module"
+  },
+  "permissions": [
+    "storage",
+    "activeTab",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "src/content/content-bundle.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "src/reader/reader.css",
+        "assets/icons/*"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

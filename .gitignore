@@ -1,0 +1,24 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Dependencies & Build Artifacts
+node_modules/
+dist/
+build/
+web-ext-artifacts/
+*.zip
+*.xpi
+*.crx
+
+# Logs & Environment
+*.log
+.env
+.env.*
+
+# Tooling Scratch
+.impeccable/
