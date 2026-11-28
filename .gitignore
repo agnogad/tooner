@@ -22,3 +22,9 @@ web-ext-artifacts/
 
 # Tooling Scratch
 .impeccable/
+
+# MyGo / Go Desktop App Build Artifacts
+app/tooner
+app/tooner.exe
+app/.mygo/
+app/build/
